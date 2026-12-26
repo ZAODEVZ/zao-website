@@ -28,7 +28,7 @@ const VENUES: Venue[] = [
 // event page; the last one is real footage from the ZAOstock stage.
 const ROAD = ['/road/palooza.webp', '/home/chella.webp', '/art/ww.webp', null]
 // Three of our artists, for the closing invitation.
-const CREW = ['timi-wale-lomo', 'songs-of-eden', 'losi']
+const CREW = ['timi-wale-lomo', 'nessytherilla', 'losi']
 
 const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 // WaveWarZ battle names that differ from the member's name here.
@@ -116,7 +116,7 @@ export default async function Home() {
               <li key={s.step}>
                 <a href={s.href} {...ext}>
                   <span className="ph">
-                    {ROAD[i] ? <Image src={ROAD[i]!} alt="" width={720} height={720} sizes="(min-width: 901px) 280px, 90vw" /> : <Loop clip="grassrug" />}
+                    {ROAD[i] ? <Image src={ROAD[i]!} alt="" width={720} height={720} sizes="(min-width: 901px) 280px, 90vw" /> : <Loop clip="crown" />}
                   </span>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>
