@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Space_Grotesk } from 'next/font/google'
 import { Nav } from '@/components/Nav'
 import { Player } from '@/components/listen/Player'
 import { getRotation, LISTEN_CLEARED } from '@/components/listen/tracks'
@@ -24,13 +23,11 @@ export const metadata: Metadata = {
   robots: LISTEN_CLEARED ? { index: true, follow: true } : { index: false, follow: false },
 }
 
-const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '700'] })
-
 export default async function ListenPage() {
   const tracks = LISTEN_CLEARED ? await getRotation() : null
 
   return (
-    <main className={`pl ${grotesk.className}`}>
+    <main className="pl">
       <Nav />
       <header className="pl-top">
         <h1 className="pl-brand">

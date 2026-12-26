@@ -106,7 +106,7 @@ export function StageScreen() {
 
   return (
     <div className="tv">
-      <div className="scr">
+      <div className={still ? 'scr still' : 'scr'}>
         <video
           ref={video}
           src={seen ? `/stage/${id}.mp4` : undefined}
