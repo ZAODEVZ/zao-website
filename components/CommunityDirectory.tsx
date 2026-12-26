@@ -5,7 +5,7 @@ import { MemberCard } from '@/components/MemberCard'
 import type { WebflowMember } from '@/lib/webflowMembers'
 import { ACTIVITY_GROUPS, ORIGINS, type ActivityGroup, type Origin } from '@/lib/communityLabels'
 import type { DetailMap, MemberDetail, PublicOrigins } from '@/lib/communityDetail'
-import { byRank, isLead } from '@/lib/memberOrder'
+import { arrange, byRank, isLead } from '@/lib/memberOrder'
 import { buildSignInMessage, toHexUtf8 } from '@/lib/gateCore'
 
 // Token gate (iman-desk #195, design by IMan; Zaal, 13 Dec 2026: OG Respect or
@@ -165,7 +165,7 @@ function PublicDirectory({
   const origin = ORIGINS.map((o) => ({
     key: o.key as string,
     title: o.key === 'festivals' ? 'ZAO Festivals performers' : o.title,
-    items: members.filter((m) => !isLead(m) && homeOriginOf(origins, m) === o.key).sort(byRank),
+    items: arrange(members.filter((m) => !isLead(m) && homeOriginOf(origins, m) === o.key)),
   }))
   const sections = [{ key: 'lead', title: LEAD_TITLE, items: members.filter(isLead).sort(byRank) }, ...origin].filter((s) => s.items.length > 0)
 
@@ -233,7 +233,7 @@ function HolderDirectory({
   const others = filtered.filter((m) => !isLead(m))
   const ordered: { key: string; title: string; sub?: string; items: WebflowMember[] }[] =
     sort === 'az'
-      ? [{ key: 'all', title: 'Everyone else', items: [...others].sort(az) }]
+      ? [{ key: 'all', title: 'Everyone else', items: arrange(others) }]
       : sort === 'origin'
       ? ORIGINS.map((o) => ({
           key: o.key,

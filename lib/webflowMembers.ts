@@ -48,7 +48,7 @@
 //   Facebook returns 400 to this client for every URL tried, including
 //   facebook.com/zuck, so it cannot be checked from here. Do not treat as broken.
 
-import { byRank } from './memberOrder'
+import { arrange } from './memberOrder'
 
 export type WebflowMember = {
   slug: string
@@ -1204,7 +1204,7 @@ const ALL_WEBFLOW_MEMBERS: WebflowMember[] = [
 // The public directory. Draft rows in the Webflow CMS export (attabotty,
 // maxwell-aden, smoke-wavy) are left out of every page, the sitemap and the
 // category lists until they are published.
-export const WEBFLOW_MEMBERS: WebflowMember[] = ALL_WEBFLOW_MEMBERS.filter((m) => !m.draft).sort(byRank)
+export const WEBFLOW_MEMBERS: WebflowMember[] = arrange(ALL_WEBFLOW_MEMBERS.filter((m) => !m.draft))
 
 // Slugs whose /community/<slug> page Webflow served, but which are drafts here.
 export const DRAFT_MEMBER_SLUGS: string[] = ALL_WEBFLOW_MEMBERS.filter((m) => m.draft).map((m) => m.slug)

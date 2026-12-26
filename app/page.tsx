@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import { A, Btn, Shell, ext } from '@/components/z/kit'
-import { LineUp, RespectBar, Roster, StageScreen, Where, type Venue } from '@/components/home/HomeClient'
-import { cutSrc } from '@/lib/art'
+import { LineUp, Loop, RespectBar, Roster, StageScreen, Where, type Venue } from '@/components/home/HomeClient'
+import { ProjectLogo } from '@/components/z/ProjectLogo'
+import { CUTS, cutSrc } from '@/lib/art'
 import { ECOSYSTEM } from '@/lib/constants'
 import { DOORS, getPulses } from '@/lib/frontdoor'
 import { STORY } from '@/lib/press'
@@ -23,6 +24,12 @@ const VENUES: Venue[] = [
   { name: 'ZAOstock', text: 'A free, artist-run festival in Ellsworth, Maine. Held October 3, 2026. Next: Fall 2027, place to be announced.', href: 'https://zaostock.com', art: '/home/f-stock.webp', ground: '#8f2a0b', key: '#ffd08a', contain: true },
 ]
 
+// A picture for each step of the road, in STORY order. The poster is ZAO-PALOOZA's own, from its
+// event page; the last one is real footage from the ZAOstock stage.
+const ROAD = ['/road/palooza.webp', '/home/chella.webp', '/art/ww.webp', null]
+// Three of our artists, for the closing invitation.
+const CREW = ['timi-wale-lomo', 'songs-of-eden', 'losi']
+
 const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 // WaveWarZ battle names that differ from the member's name here.
 const BATTLE_NAMES: Record<string, string> = { r3plic4nt: 'shawnsporter', aporkalypse: 'aporkalypse78' }
@@ -36,7 +43,7 @@ export default async function Home() {
   const builds = [
     ...DOORS.filter((d) => !shown.has(d.name)).map((d) => ({ name: d.name, what: d.what, href: d.href, signal: d.pulse && pulses[d.pulse]?.text })),
     ...ECOSYSTEM.filter((p) => !shown.has(p.name) && !DOORS.some((d) => d.name === p.name)).map((p) => ({ name: p.name, what: p.blurb, href: p.href, signal: undefined })),
-  ]
+  ].sort((a, b) => Number(a.what.startsWith('Ended')) - Number(b.what.startsWith('Ended')))
   const most = Math.max(1, ...top.map((a) => a.wins))
 
   return (
@@ -105,9 +112,12 @@ export default async function Home() {
         <div className="w">
           <h2>The road so far.</h2>
           <ol>
-            {STORY.map((s) => (
+            {STORY.map((s, i) => (
               <li key={s.step}>
                 <a href={s.href} {...ext}>
+                  <span className="ph">
+                    {ROAD[i] ? <Image src={ROAD[i]!} alt="" width={720} height={720} sizes="(min-width: 901px) 280px, 90vw" /> : <Loop clip="grassrug" />}
+                  </span>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>
                   <u>{s.proof}</u>
@@ -126,8 +136,8 @@ export default async function Home() {
             {builds.map((p) => (
               <li key={p.name}>
                 <A href={p.href}>
-                  <b>{p.name}</b>
-                  <span>{p.what}{p.signal && <em>{p.signal}</em>}</span>
+                  <ProjectLogo name={p.name} />
+                  <span><b>{p.name}</b>{p.what}{p.signal && <em>{p.signal}</em>}</span>
                 </A>
               </li>
             ))}
@@ -138,7 +148,9 @@ export default async function Home() {
 
       <section className="fin">
         <div className="w">
-          <Image src={cutSrc('grl-krash')} alt="" width={918} height={738} sizes="400px" />
+          <div className="crew">
+            {CREW.map((slug) => <Image key={slug} src={cutSrc(slug)} alt="" width={CUTS[slug].w} height={CUTS[slug].h} sizes="340px" />)}
+          </div>
           <h2>There is a seat for you.</h2>
           <div className="bs">
             <Btn href="https://luma.com/zao">Join the next room</Btn>

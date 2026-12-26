@@ -139,6 +139,24 @@ export function StageScreen() {
   )
 }
 
+/** One silent stage clip as a moving picture. Fetched when it comes into view; a still with reduced motion. */
+export function Loop({ clip }: { clip: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || calm()) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!v.src) v.src = `/stage/${clip}.mp4`
+        v.play().catch(() => {})
+      } else v.pause()
+    }, { threshold: 0.3 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [clip])
+  return <video ref={ref} poster={`/stage/${clip}.jpg`} muted loop playsInline preload="none" aria-hidden="true" />
+}
+
 export type Venue = { name: string; text: string; signal?: string; href: string; art: string; ground: string; key: string; contain?: boolean }
 
 type Corner = { name: string; song: string; sol: number; won: boolean; photo: string }

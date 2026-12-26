@@ -62,3 +62,5 @@
 .p-brand .pal{grid-template-columns:1fr 1fr}.p-brand .pal div{padding:20px;min-height:190px}.p-brand .tx{grid-template-columns:1fr;gap:8px;justify-items:start}.p-brand .top img{width:200px;margin:0}
 .p-lost .top>div{padding:20px 0 0}}
 @media(max-width:900px){.p-api td:first-child{white-space:nowrap;padding-right:14px}.p-api td:first-child code{font-size:12.5px;overflow-wrap:normal}.p-ai .ask p{overflow-wrap:break-word;font-size:17px}}
+.p-projects .light .rows>li>a{grid-template-columns:60px 1fr 1.6fr;align-items:center}@media(max-width:900px){.p-projects .light .rows>li>a{grid-template-columns:60px 1fr;gap:0 16px}.p-projects .light .rows .plogo{grid-row:span 2}}
+.p-listen .hd{background:linear-gradient(105deg,#0b1440,#4a1470 60%,#c4223a)}.p-listen .top{display:grid;gap:18px;align-content:center;justify-items:start;min-height:calc(78svh - 64px);padding-top:30px;padding-bottom:60px}.p-listen .lead{max-width:36em}

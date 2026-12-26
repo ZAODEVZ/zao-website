@@ -9,7 +9,7 @@ import '@/components/z/more.css'
 export const metadata: Metadata = { title: 'Page not found - The ZAO' }
 
 export default function NotFound() {
-  const cut = CUTS['grl-krash']
+  const cut = CUTS['clejan']
   return (
     <Shell
       name="lost"
@@ -26,7 +26,7 @@ export default function NotFound() {
               <Btn href="/links" line>All links</Btn>
             </div>
           </div>
-          <Image src={cutSrc('grl-krash')} alt="" width={cut.w} height={cut.h} sizes="480px" priority />
+          <Image src={cutSrc('clejan')} alt="" width={cut.w} height={cut.h} sizes="480px" priority />
         </div>
       }
     />

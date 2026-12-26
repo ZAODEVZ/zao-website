@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 import Image from 'next/image'
+import { ProjectLogo } from '@/components/z/ProjectLogo'
 import { A, Btn, End, Shell } from '@/components/z/kit'
 import { LINK_GROUPS } from '@/lib/links'
 import '@/components/z/more.css'
@@ -69,7 +70,7 @@ export default function ProjectsPage() {
         <div className="w">
           <h2>And the rest of the workshop.</h2>
           <ul className="rows">
-            {rest.map((p) => <li key={p.name}><A href={p.href}><b>{p.name}</b><span>{tidy(p.blurb)}</span></A></li>)}
+            {rest.map((p) => <li key={p.name}><A href={p.href}><ProjectLogo name={p.name} /><b>{p.name}</b><span>{tidy(p.blurb)}</span></A></li>)}
           </ul>
         </div>
       </section>
