@@ -19,11 +19,13 @@ const files = FOLDERS.flatMap((d) => readdirSync(`public/${d}`).filter((f) => /\
 for (const src of [...files.sort(), '/zao-logo-512.png']) {
   const raw = readFileSync(`public${src}`)
   const h = createHash('sha256').update(raw).digest('hex').slice(0, 8)
-  const { width } = await sharp(raw).metadata()
+  const { width, height } = await sharp(raw).metadata()
   const w = [...STEPS.filter((s) => s < width * 0.9), width]
   const name = src.slice(1).replace(/\.\w+$/, '').replace(/\//g, '-')
   for (const s of w) await sharp(raw).resize(s).webp({ quality: 78, alphaQuality: 85, effort: 5 }).toFile(`public/pic/${name}-${h}-${s}.webp`)
   all[src] = { h, w: width }
+  // r is width over height, kept only for pictures that are not square
+  if (Math.abs(width / height - 1) > 0.02) all[src].r = +(width / height).toFixed(3)
   if (soft(src)) all[src].b = (await sharp(raw).resize(32).webp({ quality: 40, alphaQuality: 50 }).toBuffer()).toString('base64')
 }
 writeFileSync('lib/pictures.json', JSON.stringify(all, null, 1) + '\n')

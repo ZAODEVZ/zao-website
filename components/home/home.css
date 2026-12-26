@@ -36,7 +36,7 @@
 .p-home .tv button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;transition:opacity .25s,transform .5s}
 .p-home .tv li:first-child img{object-position:50% 45%}
 .p-home .tv button span{position:absolute;left:11px;bottom:7px;font-size:13px;font-weight:650;text-shadow:0 1px 6px #000}
-.p-home .tv button:hover img{opacity:1;transform:scale(1.04)}
+.p-home .tv button:hover img{opacity:1}
 .p-home .tv button[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold)}
 .p-home .tv button[aria-pressed=true] img{opacity:1}
 
@@ -179,11 +179,11 @@
 .p-home .fight .nm{align-items:end}.p-home .tr{display:flex;gap:4px;height:9px;margin:12px 0 8px}.p-home .tr i{border-radius:3px;flex-basis:0}.p-home .t0{background:#4d8dff}.p-home .t1{background:#4fe08c}.p-home .fight small{font-size:13px;color:#c9d2ea}
 /* Respect: six real people, box width is what they earned */
 .p-home .bar{height:260px;gap:4px}.p-home .bar button{position:relative;overflow:hidden;color:#fff;padding:14px;text-align:left;min-width:0}.p-home .bar button:is(:hover,.me){background:#14120a;color:#fff}
-.p-home .bar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.p-home .bar button:is(:hover,.me) img{transform:scale(1.05)}
+.p-home .bar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .p-home .bar button:after{content:"";position:absolute;inset:0;background:linear-gradient(#14120a99,transparent 34%,transparent 48%,#14120aeb)}.p-home .bar .me{box-shadow:inset 0 0 0 4px #fff}.p-home .bar :is(b,span){position:relative;z-index:1}.p-home .bar b{color:var(--gold);font-size:30px}.p-home .bar span strong{display:block;font-size:15px;font-weight:700;line-height:1.3}
 @media(max-width:900px){.p-home .bar{display:grid;height:auto;gap:6px}.p-home .bar button,.p-home .bar button:first-child,.p-home .bar button:last-child{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:14px;padding:0 16px 0 0;border-radius:6px;height:72px}.p-home .bar img{position:static;width:72px;height:72px}.p-home .bar button:after{display:none}.p-home .bar b{order:3;font-size:26px}.p-home .bar span strong{font-size:16px}.p-home .fight .card{left:16px;right:16px;bottom:12px}.p-home .fight .nm b{font-size:16px}.p-home .art{aspect-ratio:1/1.02}}
 /* the road: a picture for every step */
-.p-home .road ol{gap:18px;border-top:0;margin-top:30px;padding:0}.p-home .road li{padding:22px 0 0;border-top:2px solid #ffffff4d}.p-home .road li a{display:block}.p-home .road .ph{display:block;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#5b1406}.p-home .road .ph>*{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.85,.25,1)}.p-home .road li a:hover .ph>*{transform:scale(1.06)}.p-home .road h3{padding-top:16px}
+.p-home .road ol{gap:18px;border-top:0;margin-top:30px;padding:0}.p-home .road li{padding:22px 0 0;border-top:2px solid #ffffff4d}.p-home .road li a{display:block}.p-home .road .ph{display:block;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#5b1406}.p-home .road .ph>*{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.85,.25,1)}.p-home .road h3{padding-top:16px}
 /* the builds: a tile and a logo each */
 .p-home .bld ul{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.p-home .bld li{border:0}.p-home .bld li a{height:100%;grid-template-columns:60px 1fr;gap:16px;align-items:start;padding:18px;border-radius:10px;background:#151824;transition:background .25s,transform .35s cubic-bezier(.2,.85,.25,1)}.p-home .bld li a:hover{background:#20253a;transform:translateY(-4px)}.p-home .bld b{display:block;color:#fff;font-size:18px;line-height:1.25;margin-bottom:4px}
 /* the invitation: three of our artists */
@@ -196,16 +196,14 @@
 .p-home .wv{position:absolute;left:calc(50% - 60vw);width:200vw;height:300px;bottom:40px;max-width:none;opacity:.8;animation:wv 7s linear infinite}.p-home .wv.w2{height:380px;bottom:-10px;opacity:.6;animation-duration:9s;animation-direction:reverse}@keyframes wv{to{transform:translateX(calc(var(--len)*-1))}}
 .p-home .brd .top5{position:relative;margin:0;gap:12px;align-items:end}.p-home .top5 li{overflow:hidden;border-radius:10px;height:calc(190px + 190px*var(--w));background:#101a4d;box-shadow:0 18px 40px #0008;transition:transform .8s cubic-bezier(.2,.85,.25,1),box-shadow .8s}
 .p-home .top5 li:after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0b1080,transparent 34%,transparent 52%,#0a0b10e6);transition:opacity .6s}
-.p-home .top5 li img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:cover;filter:brightness(.72) saturate(.85);transform:scale(1.02);transition:transform 2.6s cubic-bezier(.2,.6,.3,1),filter .6s}.p-home .top5 li img.mk,.p-home .tape img.mk{object-fit:contain;padding:14%;background:#101a4d}
-.p-home .top5 li.on{transform:translateY(-14px);box-shadow:0 0 0 3px #7ef0a8,0 26px 60px #7ef0a840}.p-home .top5 li.on img{filter:none;transform:scale(1.13)}
+.p-home .top5 li img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:cover;filter:brightness(.72) saturate(.85);transition:filter .6s}.p-home .top5 li img.mk,.p-home .tape img.mk{object-fit:contain;padding:14%;background:#101a4d}
+.p-home .top5 li.on{transform:translateY(-14px);box-shadow:0 0 0 3px #7ef0a8,0 26px 60px #7ef0a840}.p-home .top5 li.on img{filter:none}
 .p-home .top5 strong{position:absolute;z-index:1;left:14px;top:9px;font-size:54px;font-weight:800;font-stretch:112%;letter-spacing:-.04em;line-height:1;transition:color .5s}.p-home .top5 strong small{font-size:15px;font-weight:650;letter-spacing:0;margin-left:6px}.p-home .top5 .on strong{color:#7ef0a8}
 .p-home .top5 p{position:absolute;z-index:1;left:14px;right:12px;bottom:12px}.p-home .top5 p b{margin:0;font-size:20px;font-weight:750;font-stretch:108%;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}.p-home .top5 p span{font-size:14px;color:#d5d8e0}
 .p-home .tape{margin:34px calc(50% - 50vw) 0;overflow:hidden;background:#7ef0a8;color:#04200f}.p-home .tape>div{display:flex;width:max-content;animation:tape 46s linear infinite}.p-home .tape:hover>div{animation-play-state:paused}@keyframes tape{to{transform:translateX(-50%)}}.p-home .tape ul{display:flex}.p-home .tape li{display:flex;align-items:center;gap:11px;padding:9px 34px 9px 0;font-size:16px;white-space:nowrap}.p-home .tape img{width:38px;height:38px;border-radius:50%;object-fit:cover}.p-home .tape b{font-weight:750}
 /* nothing on the page is a still */
 .p-home .sl.on .un{animation:sway 4.200s ease-in-out both}@keyframes sway{from{translate:-1.5% 1%}to{translate:1.5% -.5%}}
-.p-home .art img.on{animation:drift 9s ease-in-out infinite alternate}@keyframes drift{to{transform:scale(1.07)}}.p-home .fight.on .c0 img{animation:c0 3.4s ease-in-out infinite alternate}.p-home .fight.on .c1 img{animation:c0 3.4s ease-in-out -1.7s infinite alternate-reverse}@keyframes c0{to{transform:translateX(5%) scale(1.05)}}
-.p-home .bar img{animation:pan 11s ease-in-out infinite alternate}.p-home .bar button:nth-child(even) img{animation-direction:alternate-reverse}@keyframes pan{from{transform:scale(1.02)}to{transform:scale(1.13) translate(-2%,1.5%)}}
-.p-home .road .ph>*{animation:pan 13s ease-in-out infinite alternate}.p-home .road li:nth-child(even) .ph>*{animation-direction:alternate-reverse}
+.p-home .fight.on .c0 img{animation:c0 3.4s ease-in-out infinite alternate}.p-home .fight.on .c1 img{animation:c0 3.4s ease-in-out -1.7s infinite alternate-reverse}@keyframes c0{to{transform:translateX(2.5%)}}
 .p-home .pic img{animation:face .6s cubic-bezier(.2,.85,.25,1)}@keyframes face{from{opacity:0;transform:scale(.94) rotate(-2deg)}}
 .p-home .fin{background-size:200% 100%;animation:glow 12s ease-in-out infinite alternate}@keyframes glow{to{background-position:100% 0}}.p-home .fin .crew img{transform-origin:50% 100%;animation:nod 5s ease-in-out infinite alternate}.p-home .fin .crew img:nth-child(2){animation-delay:-2.500s}.p-home .fin .crew img:nth-child(3){animation-delay:-3.700s}@keyframes nod{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg) translateY(-5px)}}
 @media(max-width:900px){.p-home .top5 li{height:210px}.p-home .top5 li:first-child{height:320px}.p-home .top5 li img,.p-home .top5 li:first-child img{height:100%}.p-home .top5 strong{font-size:44px}.p-home .top5 p b{font-size:18px}.p-home .wv{left:-20vw;width:400vw}}

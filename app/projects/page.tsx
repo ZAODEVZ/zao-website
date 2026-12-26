@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
-import Pic from '@/components/z/Pic'
+import Pic, { Whole } from '@/components/z/Pic'
 import { ProjectLogo } from '@/components/z/ProjectLogo'
 import { A, Btn, End, Shell } from '@/components/z/kit'
 import { LINK_GROUPS } from '@/lib/links'
@@ -30,7 +30,7 @@ const POSTERS: Record<string, { art: string; ground: string; ink?: string; pad?:
   'COC Concertz': { art: '/art/coc.webp', ground: '#000' },
   ZAOstock: { art: '/home/f-stock.webp', ground: '#8f2a0b', pad: true },
   Sparkz: { art: '/home/f-sparkz.webp', ground: '#17121f', pad: true },
-  'ZABAL Gamez': { art: '/home/f-zabal.webp', ground: '#123f38', pad: true },
+  'ZABAL Gamez': { art: '/logos/zabal-gamez.webp', ground: '#123f38', pad: true },
 }
 const tidy = (s: string) => s.replace(' - ', ': ')
 
@@ -56,7 +56,7 @@ export default function ProjectsPage() {
             return (
               <li key={p.name} style={{ '--g': s.ground } as CSSProperties}>
                 <A href={p.href}>
-                  <span className={s.pad ? 'im pad' : 'im'}><Pic src={s.art} alt="" width={900} height={774} sizes="(min-width: 901px) 560px, 92vw" /></span>
+                  {s.pad ? <span className="im pad"><Pic src={s.art} alt="" width={900} height={774} sizes="(min-width: 901px) 560px, 92vw" /></span> : <Whole className="im" src={s.art} alt="" sizes="(min-width: 901px) 560px, 92vw" />}
                   <h2>{p.name}</h2>
                   <p>{tidy(p.blurb)}</p>
                 </A>
@@ -80,12 +80,12 @@ export default function ProjectsPage() {
         <div className="w">
           <h2>Playing next door.</h2>
           <A href="https://www.songchainn.com/wavewarz-africa">
-            <Pic src="/art/wwa-bg.webp" alt="" width={900} height={774} sizes="(min-width: 901px) 380px, 92vw" />
+            <Whole src="/art/wwa-bg.webp" alt="" width={900} height={774} sizes="(min-width: 901px) 380px, 92vw" />
             <b>WaveWarZ Africa</b>
             <span>The hottest artists across Africa in real-time live battle rooms.</span>
           </A>
           <A href="https://www.songchainn.com">
-            <Pic src="/art/sc.webp" alt="" width={900} height={774} sizes="(min-width: 901px) 380px, 92vw" />
+            <Whole src="/art/sc.webp" alt="" width={900} height={774} sizes="(min-width: 901px) 380px, 92vw" />
             <b>SONGCHAINN</b>
             <span>Free music streaming where artists are paid direct.</span>
           </A>

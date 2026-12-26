@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
-import Pic from '@/components/z/Pic'
+import Pic, { Whole } from '@/components/z/Pic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Shell, ext } from '@/components/z/kit'
@@ -136,7 +136,7 @@ export default async function CommunityProfile({
             {next.map((x) => (
               <li key={x.slug}>
                 <Link href={`/community/${x.slug}`}>
-                  <Pic src={x.photo} alt="" width={480} height={480} sizes="(min-width: 901px) 270px, 45vw" />
+                  <Whole square src={x.photo} alt="" width={480} height={480} sizes="(min-width: 901px) 270px, 45vw" />
                   <b>{x.name}</b>
                 </Link>
               </li>

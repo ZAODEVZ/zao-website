@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Pic from '@/components/z/Pic'
+import Pic, { Whole } from '@/components/z/Pic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Shell, ext } from '@/components/z/kit'
@@ -60,7 +60,7 @@ export default async function DropPage({
           <div className="w top">
             <div className="sleeve big">
               <i aria-hidden="true" />
-              <Pic src={d.cover} alt={`${d.title} cover`} width={512} height={512} sizes="(min-width: 901px) 380px, 70vw" priority />
+              <Whole square src={d.cover} alt={`${d.title} cover`} width={512} height={512} sizes="(min-width: 901px) 380px, 70vw" priority />
             </div>
             <div>
               <Link className="u" href="/music-releases">All releases</Link>
@@ -90,7 +90,7 @@ export default async function DropPage({
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/drops/${o.slug}`}>
-                  <span className="sleeve"><i aria-hidden="true" /><Pic src={o.cover} alt="" width={512} height={512} sizes="(min-width: 901px) 220px, 44vw" /></span>
+                  <span className="sleeve"><i aria-hidden="true" /><Whole square src={o.cover} alt="" width={512} height={512} sizes="(min-width: 901px) 220px, 44vw" /></span>
                   <b>{o.title}</b>
                   <span>{o.date}</span>
                 </Link>

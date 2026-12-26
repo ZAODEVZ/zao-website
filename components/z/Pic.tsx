@@ -3,7 +3,7 @@
 import { useCallback, useState, type CSSProperties } from 'react'
 import pictures from '@/lib/pictures.json'
 
-type Made = { h: string; w: number; b?: string }
+type Made = { h: string; w: number; r?: number; b?: string }
 const ALL = pictures as Record<string, Made>
 const STEPS = [96, 192, 384, 640]
 
@@ -52,5 +52,20 @@ export default function Pic({ src, alt, sizes, width, height, priority, eager, f
       className={className}
       style={{ ...(fill && { position: 'absolute', inset: 0, width: '100%', height: '100%' }), ...soft, ...style }}
     />
+  )
+}
+
+/**
+ * A poster, cover or logo shown whole. Any space left in its box is filled by a soft, blurred copy of the
+ * same picture, so nothing is ever cut off to make it fit. `square` says the box is square: a square
+ * picture then needs no copy behind it.
+ */
+export function Whole({ square, className, ...p }: Props & { square?: boolean }) {
+  const made = ALL[p.src]
+  return (
+    <span className={className ? `wh ${className}` : 'wh'}>
+      {!(square && made && !made.r) && <Pic src={p.src} alt="" sizes="96px" className="bk" />}
+      <Pic {...p} />
+    </span>
   )
 }

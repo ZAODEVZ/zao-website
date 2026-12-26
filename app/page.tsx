@@ -1,4 +1,4 @@
-import Pic from '@/components/z/Pic'
+import Pic, { Whole } from '@/components/z/Pic'
 import { A, Btn, Shell, ext } from '@/components/z/kit'
 import { LineUp, Loop, RespectBar, Roster, StageScreen, Where, type Venue } from '@/components/home/HomeClient'
 import { Board } from '@/components/home/Board'
@@ -17,11 +17,11 @@ import '@/components/home/home.css'
 // WaveWarZ Africa and SONGCHAINN are not ZAO products: they are described in their own words
 // and linked, nothing more.
 const VENUES: Venue[] = [
-  { name: 'WaveWarZ', text: 'Song against song on Solana. Fans trade the result and the artists get paid, automatically, on every battle.', href: 'https://wavewarz.com', art: '/art/ww.webp', ground: '#0b1440', key: '#7ef0a8', contain: true },
+  { name: 'WaveWarZ', text: 'Song against song on Solana. Fans trade the result and the artists get paid, automatically, on every battle.', href: 'https://wavewarz.com', art: '/art/ww.webp', ground: '#0b1440', key: '#7ef0a8' },
   { name: 'WaveWarZ Africa', text: 'The hottest artists across Africa in real-time live battle rooms. Compete, vote, host, discover.', href: 'https://www.songchainn.com/wavewarz-africa', art: '/art/wwa-bg.webp', ground: '#14062b', key: '#ffb52e' },
   { name: 'SONGCHAINN', text: 'Free music streaming where artists are paid direct. Press play: no account and no wallet needed.', href: 'https://www.songchainn.com', art: '/art/sc.webp', ground: '#03172a', key: '#4db8ff' },
-  { name: 'COC Concertz', text: 'A recurring concert series in the metaverse.', href: 'https://cocconcertz.com', art: '/art/coc.webp', ground: '#111203', key: '#d9dd2b', contain: true },
-  { name: 'ZAOstock', text: 'A free, artist-run festival in Ellsworth, Maine. Held October 3, 2026. Next: Fall 2027, place to be announced.', href: 'https://zaostock.com', art: '/home/f-stock.webp', ground: '#8f2a0b', key: '#ffd08a', contain: true },
+  { name: 'COC Concertz', text: 'A recurring concert series in the metaverse.', href: 'https://cocconcertz.com', art: '/art/coc.webp', ground: '#111203', key: '#d9dd2b' },
+  { name: 'ZAOstock', text: 'A free, artist-run festival in Ellsworth, Maine. Held October 3, 2026. Next: Fall 2027, place to be announced.', href: 'https://zaostock.com', art: '/home/f-stock.webp', ground: '#8f2a0b', key: '#ffd08a' },
 ]
 
 // A picture for each step of the road, in STORY order. The poster is ZAO-PALOOZA's own, from its
@@ -112,7 +112,7 @@ export default async function Home() {
               <li key={s.step}>
                 <a href={s.href} {...ext}>
                   <span className="ph">
-                    {ROAD[i] ? <Pic src={ROAD[i]!} alt="" width={720} height={720} sizes="(min-width: 901px) 280px, 90vw" /> : <Loop clip="crown" />}
+                    {ROAD[i] ? <Whole src={ROAD[i]!} alt="" width={720} height={720} sizes="(min-width: 901px) 280px, 90vw" /> : <Loop clip="crown" />}
                   </span>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>

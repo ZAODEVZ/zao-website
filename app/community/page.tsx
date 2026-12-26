@@ -24,9 +24,10 @@ export const metadata: Metadata = {
 }
 
 // The group photo, left to right. Heights differ the way people do.
+// Seven, so that every one of them stands whole on the first screen. Everyone else is in the directory below.
 const GROUP: [string, number][] = [
-  ['goldilox', 88], ['nessytherilla', 100], ['losi', 84], ['clejan', 98], ['songs-of-eden', 82],
-  ['cristal-maze', 97], ['timi-wale-lomo', 90], ['brook-x-koda', 92], ['jango-uu', 96], ['izmpande', 88],
+  ['losi', 84], ['nessytherilla', 100], ['clejan', 98], ['timi-wale-lomo', 90],
+  ['cristal-maze', 97], ['brook-x-koda', 92], ['jango-uu', 96],
 ]
 
 export default function Community() {
@@ -44,7 +45,7 @@ export default function Community() {
           </div>
           <div className="group">
             {GROUP.map(([slug, h], i) => (
-              <Link key={slug} href={`/community/${slug}`} style={{ height: `${h}%`, zIndex: slug === 'songs-of-eden' ? 0 : i % 2 ? 1 : 2 }}>
+              <Link key={slug} href={`/community/${slug}`} style={{ height: `${h}%`, zIndex: i % 2 ? 1 : 2 }}>
                 <Pic src={cutSrc(slug)} alt="" width={CUTS[slug].w} height={CUTS[slug].h} sizes="380px" priority={i < 6} eager />
                 <b>{LINE.find((l) => l.slug === slug)?.name}</b>
               </Link>

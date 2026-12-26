@@ -4,6 +4,7 @@ import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
 import './site.css'
 import './motion.css'
+import './whole.css'
 
 export const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 

@@ -9,7 +9,7 @@ export type Result = { winner: string; loser: string; photo: string | null }
 const LOGO = '/home/f-wavewarz.webp'
 
 /** A real picture, or the WaveWarZ mark if that picture will not load. Never a letter. */
-function Face({ src }: { src: string | null }) {
+function Face({ src, back, now }: { src: string | null; back?: boolean; now?: boolean }) {
   const [bad, setBad] = useState(false)
   const img = useRef<HTMLImageElement>(null)
   useEffect(() => {
@@ -18,8 +18,15 @@ function Face({ src }: { src: string | null }) {
     if (i?.complete && !i.naturalWidth) queueMicrotask(() => setBad(true))
   }, [])
   const none = bad || !src
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img ref={img} className={none ? 'mk' : undefined} src={none ? LOGO : src} alt="" loading="lazy" decoding="async" onError={() => setBad(true)} />
+  return (
+    <>
+      {/* the same picture, blurred, fills the card above and below the whole one */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {back && !none && <img className="bk" src={src} alt="" loading="lazy" decoding="async" />}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img ref={img} className={none ? 'mk' : undefined} src={none ? LOGO : src} alt="" loading={now ? 'eager' : 'lazy'} decoding="async" onError={() => setBad(true)} />
+    </>
+  )
 }
 
 function Wave({ c, up, len, k }: { c: string; up: number; len: number; k: string }) {
@@ -40,7 +47,7 @@ export function Board({ rows, results }: { rows: Row[]; results: Result[] }) {
         <ol className="top5" ref={ref} {...hold}>
           {rows.map((r, i) => (
             <li key={r.name} className={i === on ? 'on' : undefined} style={{ '--w': r.wins / most, '--i': i } as CSSProperties}>
-              <Face src={r.photo} />
+              <Face src={r.photo} back />
               <strong>{r.wins}<small>won</small></strong>
               <p><b>{r.name}</b>{r.losses > 0 && <span>{r.losses} lost</span>}</p>
             </li>
@@ -53,7 +60,7 @@ export function Board({ rows, results }: { rows: Row[]; results: Result[] }) {
             {[0, 1].map((n) => (
               <ul key={n} aria-hidden={n === 1}>
                 {results.map((r, i) => (
-                  <li key={i}><Face src={r.photo} /><span><b>{r.winner}</b> beat {r.loser}</span></li>
+                  <li key={i}><Face src={r.photo} now /><span><b>{r.winner}</b> beat {r.loser}</span></li>
                 ))}
               </ul>
             ))}

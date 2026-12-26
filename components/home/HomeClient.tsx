@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import Pic from '@/components/z/Pic'
+import Pic, { Whole } from '@/components/z/Pic'
 import Link from 'next/link'
 import { CUTS, LINE, cutSrc } from '@/lib/art'
 import { LEADS } from '@/lib/memberOrder'
@@ -130,7 +130,7 @@ export function StageScreen() {
         {ACTS.map(([a, n], i) => (
           <li key={a}>
             <button type="button" aria-pressed={i === act} onClick={() => pick(i)}>
-              <Pic src={`/stage/${a}.jpg`} alt="" width={400} height={225} sizes="240px" />
+              <Whole src={`/stage/${a}.jpg`} alt="" sizes="240px" />
               <span>{n}</span>
             </button>
           </li>
@@ -155,10 +155,15 @@ export function Loop({ clip }: { clip: string }) {
     io.observe(v)
     return () => io.disconnect()
   }, [clip])
-  return <video ref={ref} poster={`/stage/${clip}.jpg`} muted loop playsInline preload="none" aria-hidden="true" />
+  return (
+    <span className="wh">
+      <Pic src={`/stage/${clip}.jpg`} alt="" sizes="96px" className="bk" />
+      <video ref={ref} poster={`/stage/${clip}.jpg`} muted loop playsInline preload="none" aria-hidden="true" />
+    </span>
+  )
 }
 
-export type Venue = { name: string; text: string; signal?: string; href: string; art: string; ground: string; key: string; contain?: boolean }
+export type Venue = { name: string; text: string; signal?: string; href: string; art: string; ground: string; key: string }
 
 type Corner = { name: string; song: string; sol: number; won: boolean; photo: string }
 
@@ -221,7 +226,7 @@ export function Where({ venues, battle }: { venues: Venue[]; battle: Corner[] | 
         <div className="art">
           <Battle corners={battle} on={venues[on].name === 'WaveWarZ'} />
           {venues.map((v, i) => v.name !== 'WaveWarZ' && (
-            <Pic key={v.name} src={v.art} alt="" width={900} height={774} sizes="(min-width: 901px) 560px, 92vw" className={i === on ? 'on' : undefined} style={{ objectFit: v.contain ? 'contain' : 'cover' }} />
+            <Whole key={v.name} src={v.art} alt="" sizes="(min-width: 901px) 560px, 92vw" className={i === on ? 'on' : undefined} />
           ))}
         </div>
       </div>
@@ -322,7 +327,7 @@ export function Roster({ people }: { people: { slug: string; name: string; photo
         </ul>
       </div>
       <div className="pic">
-        <Pic key={p.slug} src={p.photo} alt="" width={300} height={300} sizes="300px" />
+        <Whole square key={p.slug} src={p.photo} alt="" sizes="300px" />
         <div>
           <b>{p.name}</b>
           <Link className="b" href="/community">Meet the community</Link>
