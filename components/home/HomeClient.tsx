@@ -257,7 +257,7 @@ export function RespectBar() {
       <div className="u2">
         <div>
           <strong aria-live="polite">
-            {me === null ? 'Real finishes from 2026. Yes, that is the founder in sixth.' : `${RANKS[me].name} finished ${RANKS[me].word} and earned ${RANKS[me].respect} Respect, ${RANKS[me].when}.`}
+            {me === null ? 'Real finishes from 2026.' : `${RANKS[me].name} finished ${RANKS[me].word} and earned ${RANKS[me].respect} Respect, ${RANKS[me].when}.`}
           </strong>
           <span>{room}</span>
         </div>
