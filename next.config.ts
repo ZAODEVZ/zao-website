@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/artists', destination: '/community', permanent: true },
+      // N3M3SIS changed her artist name (IMan, 2026-12-26). The old address keeps working.
+      { source: '/community/nemesisladyryn', destination: '/community/n3m3sis', permanent: true },
 
       // The Webflow pages nothing on that site links to, found via the Wayback
       // index rather than by crawling. They are LIVE today and 404 the moment

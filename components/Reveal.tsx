@@ -19,7 +19,8 @@ export function Reveal() {
           }
         })
       },
-      { threshold: 0.08 },
+      // A share of the section's height would never be reached on a very tall one on a phone.
+      { rootMargin: '0px 0px -60px 0px' },
     )
     sections.forEach((el) => io.observe(el))
     return () => io.disconnect()

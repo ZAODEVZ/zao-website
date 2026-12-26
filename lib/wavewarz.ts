@@ -84,3 +84,22 @@ export async function getTopArtists(limit = 5): Promise<WWArtist[]> {
     return []
   }
 }
+
+export type Fighter = { name: string; song: string; sol: number; won: boolean }
+
+// The newest settled battle between two different artists that `known` accepts.
+export async function getLatestBattle(known: (name: string) => boolean): Promise<[Fighter, Fighter] | null> {
+  try {
+    const d = (await j('https://wavewarz.info/api/public/battles?limit=60')) as { battles?: Record<string, unknown>[] }
+    for (const b of d.battles ?? []) {
+      const [x, y] = (['artist1', 'artist2'] as const).map((side) => {
+        const a = (b[side] ?? {}) as { artistName?: string | null; name?: string; volumeSol?: number }
+        return { name: a.artistName ?? '', song: (a.name ?? '').trim(), sol: Number(a.volumeSol) || 0, won: b.winnerSide === side }
+      })
+      if (b.winnerDecided && x.won !== y.won && x.name !== y.name && x.sol + y.sol > 0 && known(x.name) && known(y.name)) return [x, y]
+    }
+  } catch {
+    // no battle to show: the caller keeps the logo
+  }
+  return null
+}
