@@ -55,8 +55,8 @@ export default async function MemberProfile({
   const users = await getFarcasterUsers([m.fid])
   const fc = users[m.fid]
   const name = fc?.display_name || m.name
-  // Their Farcaster picture, or their own photo from the community page, or an initial.
-  const pfp = fc?.pfp_url || getMember(m.handle)?.photo || ''
+  // Their Farcaster picture, or their own photo from the community page, or The ZAO's logo.
+  const pfp = fc?.pfp_url || getMember(m.handle)?.photo || '/zao-logo-512.png'
   const bio = fc?.bio || ''
   const followers = fc?.follower_count || 0
   const { c, d } = groundFor(m.handle)
@@ -68,12 +68,8 @@ export default async function MemberProfile({
         <div className="wrap" style={{ '--c': c, '--d': d } as CSSProperties}>
           <div className="w top">
             <figure>
-              {pfp ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={pfp} alt={name} />
-              ) : (
-                <span>{name.slice(0, 1)}</span>
-              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={pfp} alt={name} />
             </figure>
             <div>
               <h1>{name}</h1>

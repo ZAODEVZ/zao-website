@@ -1,13 +1,13 @@
-import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import { A, Btn, Shell, ext } from '@/components/z/kit'
 import { LineUp, Loop, RespectBar, Roster, StageScreen, Where, type Venue } from '@/components/home/HomeClient'
+import { Board } from '@/components/home/Board'
 import { ProjectLogo } from '@/components/z/ProjectLogo'
 import { CUTS, cutSrc } from '@/lib/art'
 import { ECOSYSTEM } from '@/lib/constants'
 import { DOORS, getPulses } from '@/lib/frontdoor'
 import { STORY } from '@/lib/press'
-import { fmtNum, getTopArtists, getLatestBattle, getWaveWarZStats } from '@/lib/wavewarz'
+import { fmtNum, getTopArtists, getLatestBattle, getResults, getWaveWarZStats } from '@/lib/wavewarz'
 import { WEBFLOW_MEMBERS } from '@/lib/webflowMembers'
 import '@/components/home/home.css'
 
@@ -33,18 +33,22 @@ const CREW = ['timi-wale-lomo', 'nessytherilla', 'losi']
 const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 // WaveWarZ battle names that differ from the member's name here.
 const BATTLE_NAMES: Record<string, string> = { r3plic4nt: 'shawnsporter', aporkalypse: 'aporkalypse78' }
+// Battle artists who are not on our members page, with the picture WaveWarZ shows for them.
+const PICS: Record<string, string> = { one: '/home/one.webp' }
 const photoOf = (name: string) =>
   WEBFLOW_MEMBERS.find((m) => m.slug === BATTLE_NAMES[plain(name)] || plain(m.name) === plain(name) || plain(m.slug) === plain(name))?.photo
 
 export default async function Home() {
-  const [ww, top, pulses, battle] = await Promise.all([getWaveWarZStats(), getTopArtists(5), getPulses(), getLatestBattle((n) => !!photoOf(n))])
+  const [ww, everyone, pulses, battle, results] = await Promise.all([getWaveWarZStats(), getTopArtists(200), getPulses(), getLatestBattle((n) => !!photoOf(n)), getResults()])
+  const top = everyone.slice(0, 5)
   const venues = VENUES.map((v) => (v.name === 'WaveWarZ' ? { ...v, signal: pulses.wavewarz?.text } : v))
   const shown = new Set(VENUES.map((v) => v.name))
   const builds = [
     ...DOORS.filter((d) => !shown.has(d.name)).map((d) => ({ name: d.name, what: d.what, href: d.href, signal: d.pulse && pulses[d.pulse]?.text })),
     ...ECOSYSTEM.filter((p) => !shown.has(p.name) && !DOORS.some((d) => d.name === p.name)).map((p) => ({ name: p.name, what: p.blurb, href: p.href, signal: undefined })),
   ].sort((a, b) => Number(a.what.startsWith('Ended')) - Number(b.what.startsWith('Ended')))
-  const most = Math.max(1, ...top.map((a) => a.wins))
+  const pfps = new Map(everyone.map((a) => [plain(a.name), a.pfp]))
+  const faceOf = (name: string, pfp?: string | null) => PICS[plain(name)] ?? photoOf(name) ?? pfp ?? pfps.get(plain(name)) ?? null
 
   return (
     <Shell name="home" head={<LineUp title="A home where artists own their work." />}>
@@ -73,18 +77,10 @@ export default async function Home() {
               </p>
             )}
             {top.length > 0 && (
-              <ol className="top5">
-                {top.map((a) => {
-                  const photo = photoOf(a.name)
-                  return (
-                    <li key={a.name} style={{ '--w': a.wins / most } as CSSProperties}>
-                      {photo ? <Image src={photo} alt="" width={360} height={360} sizes="(min-width: 901px) 220px, 90vw" /> : <i aria-hidden="true">{a.name[0]}</i>}
-                      <b>{a.name}</b>
-                      <em>{a.wins} won{a.losses ? `, ${a.losses} lost` : ''}</em>
-                    </li>
-                  )
-                })}
-              </ol>
+              <Board
+                rows={top.map((a) => ({ name: a.name, wins: a.wins, losses: a.losses, photo: faceOf(a.name, a.pfp) }))}
+                results={results.map((r) => ({ ...r, photo: faceOf(r.winner) }))}
+              />
             )}
             <div className="full"><Btn href="https://wavewarz.info">Full board</Btn></div>
           </div>

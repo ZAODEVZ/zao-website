@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { CUTS, LINE, cutSrc } from '@/lib/art'
 import { LEADS } from '@/lib/memberOrder'
+import { useTurn } from '@/components/z/useTurn'
 import { nextFractal } from '@/lib/nextFractal'
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -188,10 +189,10 @@ function Battle({ corners, on }: { corners: Corner[] | null; on: boolean }) {
 }
 
 export function Where({ venues, battle }: { venues: Venue[]; battle: Corner[] | null }) {
-  const [on, setOn] = useState(0)
+  const { ref, on, setOn, hold } = useTurn<HTMLDivElement>(venues.length, 4600)
   return (
     <section className="where sec" style={{ background: venues[on].ground }}>
-      <div className="w">
+      <div className="w" ref={ref} {...hold}>
         <div>
           <h2>Where the music plays.</h2>
           <ul>
@@ -290,7 +291,9 @@ export function RespectBar() {
 
 export function Roster({ people }: { people: { slug: string; name: string; photo: string }[] }) {
   // The list arrives in rank order: Zaal, IMan Afrikah, then A to Z.
-  const [on, setOn] = useState(people[0].slug)
+  const { ref, on: at, setOn: setAt, hold } = useTurn<HTMLDivElement>(people.length, 2400)
+  const on = people[at].slug
+  const setOn = (slug: string) => setAt(people.findIndex((m) => m.slug === slug))
   const p = people.find((m) => m.slug === on) ?? people[0]
   const show = (slug: string) => ({ onMouseEnter: () => setOn(slug), onFocus: () => setOn(slug), className: slug === on ? 'on' : undefined })
   const leads = LEADS.flatMap((l) => {
@@ -299,7 +302,7 @@ export function Roster({ people }: { people: { slug: string; name: string; photo
   })
   const rest = people.filter((m) => !LEADS.some((l) => l.slug === m.slug))
   return (
-    <div className="w">
+    <div className="w" ref={ref} {...hold}>
       <div>
         <h2>The people in the room.</h2>
         <ul className="lead2">

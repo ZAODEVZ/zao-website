@@ -1,0 +1,17 @@
+/* Motion for every page. All of it is transform and opacity, so an old phone can keep up, and
+   site.css switches every bit of it off under reduced motion. A browser without scroll timelines
+   simply shows the page as it is. */
+@media(prefers-reduced-motion:no-preference){
+/* the coloured top of a page breathes: a slow light behind the words */
+.z>.hd{position:relative;isolation:isolate;overflow:clip}
+.z:not(.p-home)>.hd:before{content:"";position:absolute;z-index:-1;inset:-40% -20%;pointer-events:none;background:radial-gradient(38% 44% at 26% 34%,#ffffff2e,transparent 72%),radial-gradient(34% 42% at 76% 66%,#fec10738,transparent 72%),radial-gradient(30% 40% at 60% 20%,#00000038,transparent 72%);animation:z-air 17s ease-in-out infinite alternate}
+@keyframes z-air{from{transform:translate(-7%,-5%) rotate(-5deg)}to{transform:translate(8%,7%) rotate(7deg) scale(1.15)}}
+.z .end{position:relative;isolation:isolate;overflow:clip}.z .end:before{content:"";position:absolute;z-index:-1;inset:-60% -10%;background:radial-gradient(30% 50% at 24% 50%,#2f6bd98c,transparent 72%),radial-gradient(26% 46% at 78% 46%,#fec1072e,transparent 72%);animation:z-air 14s ease-in-out infinite alternate-reverse}
+/* logos take turns to catch the light */
+.z .plogo{animation:z-tilt 9s ease-in-out infinite}.z li:nth-child(3n+2) .plogo{animation-delay:-3s}.z li:nth-child(3n) .plogo{animation-delay:-6s}@keyframes z-tilt{0%,72%,100%{rotate:0deg;translate:0 0}80%{rotate:-6deg;translate:0 -4px}90%{rotate:4deg;translate:0 0}}
+@supports(animation-timeline:view()){
+.z .sec :is(h2,.lead),.z .end h2{animation:z-up linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+@keyframes z-up{from{opacity:.12;transform:translateY(44px)}}
+.z .sec :is(.tiles,.rows,.next ul,.grid)>li,.z .bld li,.z .road li,.z .lead2 li,.z .tv li{animation:z-in linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
+@keyframes z-in{from{opacity:.1;transform:translateY(54px) scale(.96)}}
+}}
