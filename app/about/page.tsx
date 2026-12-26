@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import { Btn, End, Shell } from '@/components/z/kit'
 import { CUTS, cutSrc } from '@/lib/art'
 import './about.css'
@@ -45,7 +45,7 @@ export default function About() {
             </div>
           </div>
           <figure>
-            <Image src={cutSrc('jango-uu')} alt="Jango UU, the artist JANGOUU FOREVER" width={cut.w} height={cut.h} sizes="460px" priority />
+            <Pic src={cutSrc('jango-uu')} alt="Jango UU, the artist JANGOUU FOREVER" width={cut.w} height={cut.h} sizes="460px" priority />
           </figure>
         </div>
       }

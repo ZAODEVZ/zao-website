@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import { A, Btn, Shell, ext } from '@/components/z/kit'
 import { LineUp, Loop, RespectBar, Roster, StageScreen, Where, type Venue } from '@/components/home/HomeClient'
 import { Board } from '@/components/home/Board'
@@ -112,7 +112,7 @@ export default async function Home() {
               <li key={s.step}>
                 <a href={s.href} {...ext}>
                   <span className="ph">
-                    {ROAD[i] ? <Image src={ROAD[i]!} alt="" width={720} height={720} sizes="(min-width: 901px) 280px, 90vw" /> : <Loop clip="crown" />}
+                    {ROAD[i] ? <Pic src={ROAD[i]!} alt="" width={720} height={720} sizes="(min-width: 901px) 280px, 90vw" /> : <Loop clip="crown" />}
                   </span>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>
@@ -145,7 +145,7 @@ export default async function Home() {
       <section className="fin">
         <div className="w">
           <div className="crew">
-            {CREW.map((slug) => <Image key={slug} src={cutSrc(slug)} alt="" width={CUTS[slug].w} height={CUTS[slug].h} sizes="340px" />)}
+            {CREW.map((slug) => <Pic key={slug} src={cutSrc(slug)} alt="" width={CUTS[slug].w} height={CUTS[slug].h} sizes="340px" />)}
           </div>
           <h2>There is a seat for you.</h2>
           <div className="bs">

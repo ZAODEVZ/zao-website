@@ -76,6 +76,8 @@ const nextConfig: NextConfig = {
   async headers() {
     const noindex = [{ key: 'X-Robots-Tag', value: 'noindex' }]
     return [
+      // made by scripts/pictures.mjs, with the picture's own hash in the name, so a copy never goes stale
+      { source: '/pic/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/:path*', has: [{ type: 'host', value: 'test\\.thezao\\.com' }], headers: noindex },
       { source: '/:path*', has: [{ type: 'host', value: '.+\\.vercel\\.app' }], headers: noindex },
     ]

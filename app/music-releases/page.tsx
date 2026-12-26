@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import Link from 'next/link'
 import { Btn, End, Shell } from '@/components/z/kit'
 import { CUTS, cutSrc } from '@/lib/art'
@@ -43,7 +43,7 @@ export default function MusicReleases() {
             </p>
             <div className="bs"><Btn href="/community/jango-uu">Meet Jango UU</Btn></div>
           </div>
-          <Image src={cutSrc('jango-uu')} alt="Jango UU" width={cut.w} height={cut.h} sizes="420px" priority />
+          <Pic src={cutSrc('jango-uu')} alt="Jango UU" width={cut.w} height={cut.h} sizes="420px" priority />
         </div>
       }
     >
@@ -57,7 +57,7 @@ export default function MusicReleases() {
                   <Link href={`/drops/${d.slug}`}>
                     <span className="sleeve">
                       <i aria-hidden="true" />
-                      <Image src={d.cover} alt="" width={512} height={512} sizes="(min-width: 901px) 220px, 44vw" />
+                      <Pic src={d.cover} alt="" width={512} height={512} sizes="(min-width: 901px) 220px, 44vw" />
                     </span>
                     <b>{d.title}</b>
                     <span>{d.date.replace(/, \d{4}$/, '')}{d.category && `, ${d.category}`}</span>

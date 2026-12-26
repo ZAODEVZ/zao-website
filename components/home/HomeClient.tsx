@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import Link from 'next/link'
 import { CUTS, LINE, cutSrc } from '@/lib/art'
 import { LEADS } from '@/lib/memberOrder'
@@ -47,7 +47,7 @@ export function LineUp({ title }: { title: string }) {
               onFocus={() => open(i)}
             >
               <span className="un">
-                <Image src={cutSrc(a.slug)} alt="" width={cut.w} height={cut.h} sizes="(min-width: 901px) 520px, 90vw" priority={i < 4} />
+                <Pic src={cutSrc(a.slug)} alt="" width={cut.w} height={cut.h} sizes="(min-width: 901px) 420px, 260px" priority={i === 1} eager />
               </span>
               <span className="tag">{a.name}</span>
             </Link>
@@ -130,7 +130,7 @@ export function StageScreen() {
         {ACTS.map(([a, n], i) => (
           <li key={a}>
             <button type="button" aria-pressed={i === act} onClick={() => pick(i)}>
-              <Image src={`/stage/${a}.jpg`} alt="" width={400} height={225} sizes="240px" />
+              <Pic src={`/stage/${a}.jpg`} alt="" width={400} height={225} sizes="240px" />
               <span>{n}</span>
             </button>
           </li>
@@ -169,10 +169,10 @@ function Battle({ corners, on }: { corners: Corner[] | null; on: boolean }) {
     <div className={`fight${on ? ' on' : ''}`} aria-hidden={!on}>
       {corners?.map((c, i) => (
         <div key={c.name} className={`cn c${i}`}>
-          <Image src={c.photo} alt="" width={640} height={640} sizes="(min-width: 901px) 420px, 70vw" />
+          <Pic src={c.photo} alt="" width={640} height={640} sizes="(min-width: 901px) 420px, 70vw" />
         </div>
       ))}
-      <Image className="ml" src="/home/f-wavewarz.webp" alt="WaveWarZ" width={420} height={192} sizes="260px" />
+      <Pic className="ml" src="/home/f-wavewarz.webp" alt="WaveWarZ" width={420} height={192} sizes="260px" />
       {corners && (
         <div className="card">
           <div className="nm">
@@ -221,7 +221,7 @@ export function Where({ venues, battle }: { venues: Venue[]; battle: Corner[] | 
         <div className="art">
           <Battle corners={battle} on={venues[on].name === 'WaveWarZ'} />
           {venues.map((v, i) => v.name !== 'WaveWarZ' && (
-            <Image key={v.name} src={v.art} alt="" width={900} height={774} sizes="(min-width: 901px) 560px, 92vw" className={i === on ? 'on' : undefined} style={{ objectFit: v.contain ? 'contain' : 'cover' }} />
+            <Pic key={v.name} src={v.art} alt="" width={900} height={774} sizes="(min-width: 901px) 560px, 92vw" className={i === on ? 'on' : undefined} style={{ objectFit: v.contain ? 'contain' : 'cover' }} />
           ))}
         </div>
       </div>
@@ -267,7 +267,7 @@ export function RespectBar() {
       <div className="bar" role="group" aria-label="Respect earned by each rank in a room of six">
         {RANKS.map((r, i) => (
           <button key={r.rank} type="button" className={me === i ? 'me' : undefined} aria-pressed={me === i} onClick={() => setMe(i)} style={{ flex: `${r.respect + 60} 1 0` }}>
-            <Image src={r.photo} alt="" width={420} height={420} sizes="(min-width: 901px) 340px, 96px" style={{ objectPosition: r.at }} />
+            <Pic src={r.photo} alt="" width={420} height={420} sizes="(min-width: 901px) 340px, 96px" style={{ objectPosition: r.at }} />
             <b>{r.respect}</b>
             <span><strong>{r.name}</strong>{r.rank}</span>
           </button>
@@ -309,7 +309,7 @@ export function Roster({ people }: { people: { slug: string; name: string; photo
           {leads.map((m) => (
             <li key={m.slug}>
               <Link href={`/community/${m.slug}`} {...show(m.slug)}>
-                <Image src={m.photo} alt="" width={128} height={128} sizes="64px" />
+                <Pic src={m.photo} alt="" width={128} height={128} sizes="64px" />
                 <span><b>{m.name}</b>{m.role}</span>
               </Link>
             </li>
@@ -322,7 +322,7 @@ export function Roster({ people }: { people: { slug: string; name: string; photo
         </ul>
       </div>
       <div className="pic">
-        <Image key={p.slug} src={p.photo} alt="" width={300} height={300} sizes="300px" />
+        <Pic key={p.slug} src={p.photo} alt="" width={300} height={300} sizes="300px" />
         <div>
           <b>{p.name}</b>
           <Link className="b" href="/community">Meet the community</Link>

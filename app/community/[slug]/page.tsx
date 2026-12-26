@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Shell, ext } from '@/components/z/kit'
@@ -96,9 +96,9 @@ export default async function CommunityProfile({
             </div>
             <figure className={cut ? 'cut' : 'pic'}>
               {cut ? (
-                <Image src={cutSrc(m.slug)} alt={m.name} width={cut.w} height={cut.h} sizes="(min-width: 901px) 520px, 90vw" priority />
+                <Pic src={cutSrc(m.slug)} alt={m.name} width={cut.w} height={cut.h} sizes="(min-width: 901px) 520px, 90vw" priority />
               ) : (
-                <Image src={m.photo} alt={m.name} width={480} height={480} sizes="(min-width: 901px) 400px, 90vw" priority />
+                <Pic src={m.photo} alt={m.name} width={480} height={480} sizes="(min-width: 901px) 400px, 90vw" priority />
               )}
               {m.photoCredit && (
                 <figcaption>
@@ -136,7 +136,7 @@ export default async function CommunityProfile({
             {next.map((x) => (
               <li key={x.slug}>
                 <Link href={`/community/${x.slug}`}>
-                  <Image src={x.photo} alt="" width={480} height={480} sizes="(min-width: 901px) 270px, 45vw" />
+                  <Pic src={x.photo} alt="" width={480} height={480} sizes="(min-width: 901px) 270px, 45vw" />
                   <b>{x.name}</b>
                 </Link>
               </li>

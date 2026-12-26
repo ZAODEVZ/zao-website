@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { NAV_LINKS } from '@/lib/constants'
@@ -42,7 +42,7 @@ export function Nav() {
   return (
     <nav className="zn" aria-label="Main">
       <Link href="/" className="logo" aria-label="The ZAO home">
-        <Image src="/art/logo.webp" alt="" width={384} height={318} sizes="116px" priority />
+        <Pic src="/art/logo.webp" alt="" width={384} height={318} sizes="116px" priority />
       </Link>
       {BAR.map((l) => (
         <Link key={l.href} href={l.href} className="l" aria-current={pathname === l.href ? 'page' : undefined}>

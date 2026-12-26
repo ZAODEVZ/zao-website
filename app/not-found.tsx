@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import { Btn, Shell } from '@/components/z/kit'
 import { CUTS, cutSrc } from '@/lib/art'
 import '@/components/z/more.css'
@@ -26,7 +26,7 @@ export default function NotFound() {
               <Btn href="/links" line>All links</Btn>
             </div>
           </div>
-          <Image src={cutSrc('clejan')} alt="" width={cut.w} height={cut.h} sizes="480px" priority />
+          <Pic src={cutSrc('clejan')} alt="" width={cut.w} height={cut.h} sizes="480px" priority />
         </div>
       }
     />

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import { A, Btn, End, Shell } from '@/components/z/kit'
 import { PRESS_COVERAGE, PRESS_EVENTS, PRESS_TALKS, type ProofItem } from '@/lib/press'
 import '@/components/z/more.css'
@@ -53,8 +53,8 @@ export default function Press() {
             <p className="lead">Every line on this page links to the recording, the page or the show that proves it.</p>
           </div>
           <div className="wall" aria-hidden="true">
-            <Image src="/home/chella.webp" alt="" width={900} height={506} sizes="420px" priority />
-            <Image src="/home/battle.webp" alt="" width={760} height={760} sizes="300px" priority />
+            <Pic src="/home/chella.webp" alt="" width={900} height={506} sizes="420px" priority />
+            <Pic src="/home/battle.webp" alt="" width={760} height={760} sizes="300px" priority />
           </div>
         </div>
       }

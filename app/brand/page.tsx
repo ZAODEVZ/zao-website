@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import { Btn, End, Shell } from '@/components/z/kit'
 import { Copy } from '@/components/z/Interactive'
 import { WHAT_IS, BOILERPLATE, GLOSSARY, VOICE, PALETTE, TYPE, PHOTOGRAPHY, HIERARCHY } from '@/lib/brand'
@@ -45,7 +45,7 @@ export default function Brand() {
             <h1>The ZAO brand, in one place.</h1>
             <p className="lead">{WHAT_IS.oneLine}</p>
           </div>
-          <Image src="/art/logo.webp" alt="The ZAO logo" width={384} height={318} sizes="384px" priority />
+          <Pic src="/art/logo.webp" alt="The ZAO logo" width={384} height={318} sizes="384px" priority />
         </div>
       }
     >

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Shell, ext } from '@/components/z/kit'
@@ -56,11 +56,11 @@ export default async function DropPage({
       name="drop"
       head={
         <>
-          <Image className="wash" src={d.cover} alt="" width={512} height={512} sizes="100vw" />
+          <Pic className="wash" src={d.cover} alt="" width={512} height={512} sizes="100vw" />
           <div className="w top">
             <div className="sleeve big">
               <i aria-hidden="true" />
-              <Image src={d.cover} alt={`${d.title} cover`} width={512} height={512} sizes="(min-width: 901px) 380px, 70vw" priority />
+              <Pic src={d.cover} alt={`${d.title} cover`} width={512} height={512} sizes="(min-width: 901px) 380px, 70vw" priority />
             </div>
             <div>
               <Link className="u" href="/music-releases">All releases</Link>
@@ -90,7 +90,7 @@ export default async function DropPage({
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/drops/${o.slug}`}>
-                  <span className="sleeve"><i aria-hidden="true" /><Image src={o.cover} alt="" width={512} height={512} sizes="(min-width: 901px) 220px, 44vw" /></span>
+                  <span className="sleeve"><i aria-hidden="true" /><Pic src={o.cover} alt="" width={512} height={512} sizes="(min-width: 901px) 220px, 44vw" /></span>
                   <b>{o.title}</b>
                   <span>{o.date}</span>
                 </Link>

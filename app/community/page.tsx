@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import Link from 'next/link'
 import { Btn, End, Shell } from '@/components/z/kit'
 import { CommunityDirectory } from '@/components/CommunityDirectory'
@@ -45,7 +45,7 @@ export default function Community() {
           <div className="group">
             {GROUP.map(([slug, h], i) => (
               <Link key={slug} href={`/community/${slug}`} style={{ height: `${h}%`, zIndex: slug === 'songs-of-eden' ? 0 : i % 2 ? 1 : 2 }}>
-                <Image src={cutSrc(slug)} alt="" width={CUTS[slug].w} height={CUTS[slug].h} sizes="380px" priority={i < 6} />
+                <Pic src={cutSrc(slug)} alt="" width={CUTS[slug].w} height={CUTS[slug].h} sizes="380px" priority={i < 6} eager />
                 <b>{LINE.find((l) => l.slug === slug)?.name}</b>
               </Link>
             ))}

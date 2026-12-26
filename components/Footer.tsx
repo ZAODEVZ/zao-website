@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import Link from 'next/link'
 import { NAV_LINKS } from '@/lib/constants'
 import '@/components/z/nav.css'
@@ -16,7 +16,7 @@ export function Footer() {
     <footer className="zf">
       <div className="g">
         <div>
-          <Image src="/art/logo.webp" alt="The ZAO" width={384} height={318} sizes="84px" />
+          <Pic src="/art/logo.webp" alt="The ZAO" width={384} height={318} sizes="84px" />
           <p>The ZAO, a decentralized impact network bringing profit margin, data and IP rights back to artists.</p>
           {/* Cross-link, not a redirect: thezao.com and thezao.xyz are deliberately separate products. */}
           <p>
